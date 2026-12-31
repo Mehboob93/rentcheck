@@ -1,0 +1,26 @@
+:root { color-scheme: light dark; --bg:#eef1f8; --card:#fff; --ink:#18213a; --soft:#5a6480; --line:#d5dbea; --accent:#3346c4; --mark:#ffe66b; --high:#c2303a; --medium:#b87400; --low:#247a4a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#10142a; --card:#1a203b; --ink:#eaedfa; --soft:#a6aecb; --line:#333b60; --accent:#6c7ef0; --mark:#6b5a00; --high:#ff7a82; --medium:#ffbd4a; --low:#62cf92; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui, sans-serif; }
+header, main { max-width:760px; margin:auto; padding:18px 20px; }
+header { font-weight:800; font-size:20px; }
+h1 { font:700 clamp(30px,6vw,46px)/1.15 Georgia, serif; margin:24px 0 12px; }
+h2 { font:700 24px Georgia, serif; margin:36px 0 12px; }
+h3 { margin:4px 0; font-size:18px; }
+mark { background:var(--mark); color:inherit; padding:0 4px; }
+.soft, .note { color:var(--soft); } .note { font-size:14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin:14px 0; }
+.drop { display:block; border:2px dashed var(--line); border-radius:10px; padding:28px; text-align:center; margin-bottom:14px; }
+.drop:focus-within { border-color:var(--accent); }
+input { font:inherit; color:inherit; max-width:100%; }
+input[type=text] { width:100%; padding:12px; background:var(--bg); border:1px solid var(--line); border-radius:8px; margin-bottom:10px; }
+button { font:600 16px system-ui, sans-serif; background:var(--accent); color:#fff; border:0; border-radius:8px; padding:12px 22px; cursor:pointer; }
+button:disabled { opacity:.6; cursor:wait; }
+button.plain { background:none; color:var(--accent); border:1px solid var(--line); }
+.terms { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+.terms .card { margin:0; } .terms strong { display:block; font-size:18px; }
+.risk { border-left:6px solid var(--medium); } .risk.high { border-left-color:var(--high); } .risk.low { border-left-color:var(--low); }
+.tag { font-size:14px; font-weight:700; color:var(--medium); } .high .tag { color:var(--high); } .low .tag { color:var(--low); }
+.ask { background:var(--bg); border-radius:8px; padding:10px 14px; }
+.answer { white-space:pre-wrap; }
+.error { border-color:var(--high); color:var(--high); }
