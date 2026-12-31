@@ -1,20 +1,29 @@
-# RentCheck
-Upload a rental agreement PDF, get key terms and risky clauses with page numbers, and ask follow-up questions.
-Stack: Node.js, Express, EJS, Gemini API, Multer, pdf-parse.
+RentCheck
 
-## Run locally
-1. Install Node.js 20 or newer.
-2. `npm install`
-3. Copy `.env.example` to `.env` and add your key from https://aistudio.google.com
-4. `npm start`, then open http://localhost:3000
+AI rental agreement checker. Upload a PDF, see the key terms and risky clauses, and ask questions about the document.
 
-## Deploy on Render
-1. Push to GitHub (`.env` is ignored).
-2. New Web Service, build `npm install`, start `npm start`.
-3. Add GEMINI_API_KEY, GEMINI_MODEL and SESSION_SECRET as environment variables.
+Live demo: add your Render link here
 
-## Limits
-- No scanned PDFs (no OCR).
-- Sessions live in server memory and are lost on restart. Fine for a demo, not for heavy traffic.
-- Free API quotas are small, so many users need a paid tier.
-- Not legal advice. Use dummy or redacted agreements.
+Features
+Summary of rent, deposit, lock-in, notice period and maintenance
+Risky clauses with risk level, page number and a question to ask the owner
+Follow-up questions about the agreement
+Uploads are processed in memory, with no database
+Tech stack
+
+Node.js, Express, EJS, Google Gemini API, Multer, unpdf
+
+Run locally
+Install Node.js 20 or newer.
+Clone the repo and run npm install.
+Create a .env file:
+GEMINI_API_KEY=your_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+SESSION_SECRET=a_long_random_string
+Run npm start and open http://localhost:3000
+
+Limitations
+Scanned PDFs are not supported.
+Sessions are kept in server memory, so this is a demo and not built for heavy traffic.
+AI can make mistakes. This is not legal advice.
+On the free API tier, use only dummy or redacted agreements.
